@@ -1,8 +1,11 @@
 #include "TiendaTech.h"
-#include <fstream>
-#include <sstream>
 #include <algorithm>
+#include <cstdlib>
+#include <fstream>
 #include <iomanip>
+#include <sstream>
+
+using namespace std;
 
 TiendaTech::TiendaTech(const string& ruta) : rutaArchivo(ruta) {
     cargarDesdeArchivo();
@@ -76,13 +79,13 @@ void TiendaTech::cargarDesdeArchivo() {
 void TiendaTech::guardarEnArchivo() const {
     ofstream archivo(rutaArchivo.c_str());
     if (!archivo.is_open()) {
-        cout << "No se pudo abrir el archivo para guardar: " << rutaArchivo << endl;
+        cout << "No se pudo abrir el archivo para guardar: " << rutaArchivo << '\n';
         return;
     }
 
     for (size_t i = 0; i < inventario.size(); ++i) {
         if (inventario[i] != nullptr) {
-            archivo << inventario[i]->serializar() << "\n";
+            archivo << inventario[i]->serializar() << '\n';
         }
     }
 
@@ -91,11 +94,11 @@ void TiendaTech::guardarEnArchivo() const {
 
 bool TiendaTech::agregarProducto(ProductoTech* nuevo) {
     if (nuevo == nullptr) {
-        cout << "Producto invalido." << endl;
+        cout << "Producto invalido." << '\n';
         return false;
     }
     if (buscarIndice(nuevo->getCodigo()) != -1) {
-        cout << "Ya existe un producto con el codigo: " << nuevo->getCodigo() << endl;
+        cout << "Ya existe un producto con el codigo: " << nuevo->getCodigo() << '\n';
         delete nuevo;
         return false;
     }
@@ -105,7 +108,7 @@ bool TiendaTech::agregarProducto(ProductoTech* nuevo) {
 
 void TiendaTech::listarProductos() const {
     if (inventario.empty()) {
-        cout << "No hay productos registrados en el inventario." << endl;
+        cout << "No hay productos registrados en el inventario." << '\n';
         return;
     }
     for (size_t i = 0; i < inventario.size(); ++i) {
@@ -118,7 +121,7 @@ void TiendaTech::listarProductos() const {
 void TiendaTech::buscarPorCodigo(const string& codigo) const {
     int idx = buscarIndice(codigo);
     if (idx == -1) {
-        cout << "No se encontro ningun producto con el codigo '" << codigo << "'." << endl;
+        cout << "No se encontro ningun producto con el codigo '" << codigo << "'." << '\n';
         return;
     }
     cout << *inventario[idx];
@@ -127,34 +130,34 @@ void TiendaTech::buscarPorCodigo(const string& codigo) const {
 void TiendaTech::comprarStock(const string& codigo, int cantidad) {
     int idx = buscarIndice(codigo);
     if (idx == -1) {
-        cout << "Producto no encontrado." << endl;
+        cout << "Producto no encontrado." << '\n';
         return;
     }
     if (cantidad <= 0) {
-        cout << "Cantidad invalida." << endl;
+        cout << "Cantidad invalida." << '\n';
         return;
     }
     *inventario[idx] + cantidad;
-    cout << "Stock actualizado. Nuevo stock: " << inventario[idx]->getStock() << endl;
+    cout << "Stock actualizado. Nuevo stock: " << inventario[idx]->getStock() << '\n';
 }
 
 void TiendaTech::venderProducto(const string& codigo, int cantidad) {
     int idx = buscarIndice(codigo);
     if (idx == -1) {
-        cout << "Producto no encontrado." << endl;
+        cout << "Producto no encontrado." << '\n';
         return;
     }
     if (cantidad <= 0) {
-        cout << "Cantidad invalida." << endl;
+        cout << "Cantidad invalida." << '\n';
         return;
     }
     int actual = inventario[idx]->getStock();
     if (cantidad > actual) {
-        cout << "Stock insuficiente. Disponible: " << actual << endl;
+        cout << "Stock insuficiente. Disponible: " << actual << '\n';
         return;
     }
     inventario[idx]->setStock(actual - cantidad);
-    cout << "Venta realizada. Stock restante: " << inventario[idx]->getStock() << endl;
+    cout << "Venta realizada. Stock restante: " << inventario[idx]->getStock() << '\n';
 }
 
 void TiendaTech::mostrarAlertasCriticas() const {
@@ -166,7 +169,7 @@ void TiendaTech::mostrarAlertasCriticas() const {
         }
     }
     if (!hayCriticos) {
-        cout << "No hay productos en stock critico." << endl;
+        cout << "No hay productos en stock critico." << '\n';
     }
 }
 
@@ -174,25 +177,25 @@ void TiendaTech::ordenarPorPrecio() {
     sort(inventario.begin(), inventario.end(), [](const ProductoTech* a, const ProductoTech* b) {
         return *a < *b;
     });
-    cout << "Inventario ordenado de menor a mayor precio final." << endl;
+    cout << "Inventario ordenado de menor a mayor precio final." << '\n';
 }
 
 void TiendaTech::eliminarProducto(const string& codigo) {
     int idx = buscarIndice(codigo);
     if (idx == -1) {
-        cout << "Producto no encontrado." << endl;
+        cout << "Producto no encontrado." << '\n';
         return;
     }
     delete inventario[idx];
     inventario.erase(inventario.begin() + idx);
-    cout << "Producto eliminado correctamente." << endl;
+    cout << "Producto eliminado correctamente." << '\n';
 }
 
 void TiendaTech::generarReporte(const string& rutaReporte) const {
     ofstream rep(rutaReporte.c_str());
     if (!rep.is_open()) {
-        cout << "No se pudo crear el reporte en: " << rutaReporte << endl;
-        cout << "Asegurate de que exista la carpeta 'reportes'." << endl;
+        cout << "No se pudo crear el reporte en: " << rutaReporte << '\n';
+        cout << "Asegurate de que exista la carpeta 'reportes' en la raiz del proyecto." << '\n';
         return;
     }
 
@@ -204,5 +207,5 @@ void TiendaTech::generarReporte(const string& rutaReporte) const {
         }
     }
     rep.close();
-    cout << "Reporte generado en: " << rutaReporte << endl;
+    cout << "Reporte generado en: " << rutaReporte << '\n';
 }

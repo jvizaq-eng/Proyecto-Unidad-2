@@ -2,8 +2,8 @@
 #define TIENDATECH_H
 
 #include <iostream>
-#include <vector>
 #include <string>
+#include <vector>
 #include "ProductoTech.h"
 #include "LaptopOEquipo.h"
 #include "SmartphoneOTablet.h"
@@ -19,7 +19,7 @@ private:
     int buscarIndice(const string& codigo) const;
 
 public:
-    TiendaTech(const string& ruta = "data/datos_iniciales.txt");
+    TiendaTech(const string& ruta = "../data/datos_iniciales.txt");
     ~TiendaTech();
 
     void cargarDesdeArchivo();
@@ -33,7 +33,7 @@ public:
     void mostrarAlertasCriticas() const;
     void ordenarPorPrecio();
     void eliminarProducto(const string& codigo);
-    void generarReporte(const string& rutaReporte = "reportes/reporte_inventario.txt") const;
+    void generarReporte(const string& rutaReporte = "../reportes/reporte_inventario.txt") const;
 };
 
 #endif

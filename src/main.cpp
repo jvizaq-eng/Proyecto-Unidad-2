@@ -1,110 +1,118 @@
-#include <iostream>
-#include <string>
 #include <cstdlib>
-#include "ProductoTech.h"
-#include "LaptopOEquipo.h"
-#include "SmartphoneOTablet.h"
+#include <iostream>
+#include <limits>
+#include <string>
 #include "AccesorioOPeriferico.h"
+#include "LaptopOEquipo.h"
+#include "ProductoTech.h"
+#include "SmartphoneOTablet.h"
 #include "TiendaTech.h"
 
 using namespace std;
 
+int leerEntero(const string& mensaje) {
+    int valor;
+    while (true) {
+        cout << mensaje;
+        if (cin >> valor) {
+            return valor;
+        }
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Entrada no valida. Intenta de nuevo." << '\n';
+    }
+}
+
+double leerDouble(const string& mensaje) {
+    double valor;
+    while (true) {
+        cout << mensaje;
+        if (cin >> valor) {
+            return valor;
+        }
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Entrada no valida. Intenta de nuevo." << '\n';
+    }
+}
+
 void esperarVolverMenu() {
-    int volver;
-    cout << "\nIngresa 0 para volver al menu: ";
-    cin >> volver;
+    leerEntero("\nIngresa 0 para volver al menu: ");
 }
 
 int main() {
-    TiendaTech tienda("data/datos_iniciales.txt");
+    TiendaTech tienda("../data/datos_iniciales.txt");
     int op;
 
     do {
         system("cls");
-        cout << "=== TECHSTORE INVENTARIO ===" << endl;
-        cout << "1. Registrar producto" << endl;
-        cout << "2. Listar inventario" << endl;
-        cout << "3. Buscar producto por codigo" << endl;
-        cout << "4. Comprar stock (+)" << endl;
-        cout << "5. Vender producto" << endl;
-        cout << "6. Alertas de stock critico" << endl;
-        cout << "7. Ordenar por precio (<)" << endl;
-        cout << "8. Eliminar producto" << endl;
-        cout << "9. Generar reporte (.txt)" << endl;
-        cout << "0. Salir" << endl;
-        cout << "Opcion: ";
-        cin >> op;
+        cout << "=== TECHSTORE INVENTARIO ===" << '\n';
+        cout << "1. Registrar producto" << '\n';
+        cout << "2. Listar inventario" << '\n';
+        cout << "3. Buscar producto por codigo" << '\n';
+        cout << "4. Comprar stock (+)" << '\n';
+        cout << "5. Vender producto" << '\n';
+        cout << "6. Alertas de stock critico" << '\n';
+        cout << "7. Ordenar por precio (<)" << '\n';
+        cout << "8. Eliminar producto" << '\n';
+        cout << "9. Generar reporte (.txt)" << '\n';
+        cout << "0. Salir" << '\n';
+        op = leerEntero("Opcion: ");
 
         if (op == 1) {
             system("cls");
-            int tipo;
-            cout << "--- REGISTRAR PRODUCTO ---" << endl;
-            cout << "Tipo (1 = Laptop/Equipo, 2 = Smartphone/Tablet, 3 = Accesorio/Periferico): ";
-            cin >> tipo;
+            cout << "--- REGISTRAR PRODUCTO ---" << '\n';
+            int tipo = leerEntero("Tipo (1 = Laptop/Equipo, 2 = Smartphone/Tablet, 3 = Accesorio/Periferico): ");
 
             string cod, nom, mar;
-            double pre;
-            int stk, minStk;
-
             cout << "Codigo: ";
             cin >> cod;
-            cin.ignore();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Nombre: ";
             getline(cin, nom);
             cout << "Marca: ";
             getline(cin, mar);
-            cout << "Precio base: ";
-            cin >> pre;
-            cout << "Stock inicial: ";
-            cin >> stk;
-            cout << "Stock minimo: ";
-            cin >> minStk;
+
+            double pre = leerDouble("Precio base: ");
+            int stk = leerEntero("Stock inicial: ");
+            int minStk = leerEntero("Stock minimo: ");
 
             if (tipo == 1) {
-                int ram, disco;
-                cout << "RAM (GB): ";
-                cin >> ram;
-                cout << "Almacenamiento (GB): ";
-                cin >> disco;
+                int ram = leerEntero("RAM (GB): ");
+                int disco = leerEntero("Almacenamiento (GB): ");
                 if (tienda.agregarProducto(new LaptopOEquipo(cod, nom, mar, pre, stk, minStk, ram, disco))) {
-                    cout << "Laptop/Equipo registrado." << endl;
+                    cout << "Laptop/Equipo registrado." << '\n';
                 }
             } else if (tipo == 2) {
-                double pantalla;
-                int cargadorInt;
-                cout << "Tamano de pantalla (pulgadas): ";
-                cin >> pantalla;
-                cout << "Incluye cargador (1 = Si, 0 = No): ";
-                cin >> cargadorInt;
+                double pantalla = leerDouble("Tamano de pantalla (pulgadas): ");
+                int cargadorInt = leerEntero("Incluye cargador (1 = Si, 0 = No): ");
                 if (tienda.agregarProducto(new SmartphoneOTablet(cod, nom, mar, pre, stk, minStk, pantalla, cargadorInt == 1))) {
-                    cout << "Smartphone/Tablet registrado." << endl;
+                    cout << "Smartphone/Tablet registrado." << '\n';
                 }
             } else if (tipo == 3) {
                 string conexion;
-                int inalambricoInt;
-                cin.ignore();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
                 cout << "Tipo de conexion (USB-C, Bluetooth, etc.): ";
                 getline(cin, conexion);
-                cout << "Es inalambrico (1 = Si, 0 = No): ";
-                cin >> inalambricoInt;
+                int inalambricoInt = leerEntero("Es inalambrico (1 = Si, 0 = No): ");
                 if (tienda.agregarProducto(new AccesorioOPeriferico(cod, nom, mar, pre, stk, minStk, conexion, inalambricoInt == 1))) {
-                    cout << "Accesorio/Periferico registrado." << endl;
+                    cout << "Accesorio/Periferico registrado." << '\n';
                 }
             } else {
-                cout << "Tipo no valido." << endl;
+                cout << "Tipo no valido." << '\n';
             }
             esperarVolverMenu();
 
         } else if (op == 2) {
             system("cls");
-            cout << "--- INVENTARIO DE PRODUCTOS ---" << endl;
+            cout << "--- INVENTARIO DE PRODUCTOS ---" << '\n';
             tienda.listarProductos();
             esperarVolverMenu();
 
         } else if (op == 3) {
             system("cls");
             string cod;
-            cout << "--- BUSCAR PRODUCTO ---" << endl;
+            cout << "--- BUSCAR PRODUCTO ---" << '\n';
             cout << "Codigo: ";
             cin >> cod;
             tienda.buscarPorCodigo(cod);
@@ -113,36 +121,32 @@ int main() {
         } else if (op == 4) {
             system("cls");
             string cod;
-            int cant;
-            cout << "--- COMPRAR STOCK ---" << endl;
+            cout << "--- COMPRAR STOCK ---" << '\n';
             cout << "Codigo del producto: ";
             cin >> cod;
-            cout << "Cantidad a comprar: ";
-            cin >> cant;
+            int cant = leerEntero("Cantidad a comprar: ");
             tienda.comprarStock(cod, cant);
             esperarVolverMenu();
 
         } else if (op == 5) {
             system("cls");
             string cod;
-            int cant;
-            cout << "--- VENDER PRODUCTO ---" << endl;
+            cout << "--- VENDER PRODUCTO ---" << '\n';
             cout << "Codigo del producto: ";
             cin >> cod;
-            cout << "Cantidad a vender: ";
-            cin >> cant;
+            int cant = leerEntero("Cantidad a vender: ");
             tienda.venderProducto(cod, cant);
             esperarVolverMenu();
 
         } else if (op == 6) {
             system("cls");
-            cout << "--- ALERTAS DE STOCK CRITICO ---" << endl;
+            cout << "--- ALERTAS DE STOCK CRITICO ---" << '\n';
             tienda.mostrarAlertasCriticas();
             esperarVolverMenu();
 
         } else if (op == 7) {
             system("cls");
-            cout << "--- ORDENAR POR PRECIO ---" << endl;
+            cout << "--- ORDENAR POR PRECIO ---" << '\n';
             tienda.ordenarPorPrecio();
             tienda.listarProductos();
             esperarVolverMenu();
@@ -150,7 +154,7 @@ int main() {
         } else if (op == 8) {
             system("cls");
             string cod;
-            cout << "--- ELIMINAR PRODUCTO ---" << endl;
+            cout << "--- ELIMINAR PRODUCTO ---" << '\n';
             cout << "Codigo a eliminar: ";
             cin >> cod;
             tienda.eliminarProducto(cod);
@@ -158,18 +162,18 @@ int main() {
 
         } else if (op == 9) {
             system("cls");
-            cout << "--- GENERAR REPORTE ---" << endl;
-            tienda.generarReporte("reportes/reporte_inventario.txt");
+            cout << "--- GENERAR REPORTE ---" << '\n';
+            tienda.generarReporte("../reportes/reporte_inventario.txt");
             esperarVolverMenu();
 
         } else if (op == 0) {
             system("cls");
             tienda.guardarEnArchivo();
-            cout << "Saliendo..." << endl;
+            cout << "Saliendo..." << '\n';
 
         } else {
             system("cls");
-            cout << "Opcion incorrecta." << endl;
+            cout << "Opcion incorrecta." << '\n';
             esperarVolverMenu();
         }
 

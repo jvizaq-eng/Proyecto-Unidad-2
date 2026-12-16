@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 class ProductoTech {
@@ -30,15 +31,19 @@ public:
     void setNombre(const string& nuevoNombre) {
         if (!nuevoNombre.empty()) nombre = nuevoNombre;
     }
+
     void setMarca(const string& nuevaMarca) {
         if (!nuevaMarca.empty()) marca = nuevaMarca;
     }
+
     void setPrecioBase(double nuevoPrecio) {
         if (nuevoPrecio >= 0) precioBase = nuevoPrecio;
     }
+
     void setStock(int nuevoStock) {
         if (nuevoStock >= 0) stock = nuevoStock;
     }
+
     void setStockMinimo(int nuevoMinimo) {
         if (nuevoMinimo >= 0) stockMinimo = nuevoMinimo;
     }
@@ -51,12 +56,21 @@ public:
     virtual string serializar() const = 0;
     virtual void mostrarDetalle(ostream& os) const = 0;
 
-    bool operator==(const ProductoTech& otro) const { return this->codigo == otro.codigo; }
-    bool operator<(const ProductoTech& otro) const { return this->calcularPrecioFinal() < otro.calcularPrecioFinal(); }
+    bool operator==(const ProductoTech& otro) const {
+        return this->codigo == otro.codigo;
+    }
+
+    bool operator<(const ProductoTech& otro) const {
+        return this->calcularPrecioFinal() < otro.calcularPrecioFinal();
+    }
+
     ProductoTech& operator+(int cantidadComprada) {
-        if (cantidadComprada > 0) this->stock += cantidadComprada;
+        if (cantidadComprada > 0) {
+            this->stock += cantidadComprada;
+        }
         return *this;
     }
+
     friend ostream& operator<<(ostream& os, const ProductoTech& p) {
         p.mostrarDetalle(os);
         return os;

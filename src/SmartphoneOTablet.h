@@ -3,12 +3,16 @@
 
 #include "ProductoTech.h"
 #include <iomanip>
+#include <ostream>
 #include <sstream>
+
+using namespace std;
 
 class SmartphoneOTablet : public ProductoTech {
 private:
     double tamanoPantalla;
     bool incluyeCargador;
+
 public:
     SmartphoneOTablet(string cod, string nom, string mar, double precio, int stk, int stkMin, double pantalla, bool cargador)
         : ProductoTech(cod, nom, mar, precio, stk, stkMin), tamanoPantalla(pantalla), incluyeCargador(cargador) {}
@@ -40,9 +44,12 @@ public:
            << " | Pantalla: " << fixed << setprecision(1) << tamanoPantalla << "\""
            << " | Cargador: " << (incluyeCargador ? "Incluido" : "No incluido")
            << " | Precio Final: S/ " << fixed << setprecision(2) << calcularPrecioFinal()
-           << " | Garantia: " << obtenerGarantiaMeses() << " meses" << " | Stock: " << stock;
-        if (tieneStockCritico()) os << " [ALERTA STOCK CRITICO]";
-        os << endl;
+           << " | Garantia: " << obtenerGarantiaMeses() << " meses"
+           << " | Stock: " << stock;
+        if (tieneStockCritico()) {
+            os << " [ALERTA STOCK CRITICO]";
+        }
+        os << '\n';
     }
 };
 
