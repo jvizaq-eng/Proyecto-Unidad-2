@@ -1,10 +1,8 @@
+=== REPORTE DE INVENTARIO TECHSTORE ===
+Total de productos: 5
 
-==========REPORTE DE INVENTARIO - TECHSTORE==========
-[TEC-01] Laptop IdeaPad 3 (Lenovo) | Cat: Laptop/Equipo | Specs: 16GB RAM / 512GB SSD | Precio Final: S/ 2472.00 | Garantia: 12 meses | Stock: 5
+[TEC-01] Laptop IdeaPad 3 (Lenovo) | Cat: Laptop/Equipo | Specs: 16GB RAM / 512GB SSD | Precio Final: S/ 2472.00 | Garantia: 12 meses | Stock: 6
 [TEC-03] Mouse MX Master 3S (Logitech) | Cat: Accesorio/Periferico | Conexion: Bluetooth (Inalambrico) | Precio Final: S/ 367.50 | Garantia: 6 meses | Stock: 10
 [TEC-04] MacBook Air M2 (Apple) | Cat: Laptop/Equipo | Specs: 8GB RAM / 256GB SSD | Precio Final: S/ 4635.00 | Garantia: 12 meses | Stock: 2 [ALERTA STOCK CRITICO]
 [TEC-06] Teclado Mecanico K552 (Redragon) | Cat: Accesorio/Periferico | Conexion: USB (Cableado) | Precio Final: S/ 183.60 | Garantia: 6 meses | Stock: 3 [ALERTA STOCK CRITICO]
 [141] vfdfvs (sf) | Cat: Laptop/Equipo | Specs: 324GB RAM / 31GB SSD | Precio Final: S/ 32.96 | Garantia: 12 meses | Stock: 33
-Total de productos distintos: 5
-Productos en stock critico: 2
-Valor total valorizado: S/ 26943.48

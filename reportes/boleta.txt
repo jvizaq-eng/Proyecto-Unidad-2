@@ -1,0 +1,6 @@
+=== BOLETA TECHSTORE ===
+Producto : TEC-01 - Laptop IdeaPad 3
+Cantidad : 1
+Precio   : S/ 2472.00
+Total    : S/ 2472.00
+========================

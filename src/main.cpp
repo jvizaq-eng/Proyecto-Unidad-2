@@ -3,6 +3,7 @@
 #include <limits>
 #include <string>
 #include "AccesorioOPeriferico.h"
+#include "Boleta.h"
 #include "LaptopOEquipo.h"
 #include "ProductoTech.h"
 #include "SmartphoneOTablet.h"
@@ -135,7 +136,18 @@ int main() {
             cout << "Codigo del producto: ";
             cin >> cod;
             int cant = leerEntero("Cantidad a vender: ");
+
+            string nombreProd = tienda.obtenerNombreProducto(cod);
+            double precioUnit = tienda.obtenerPrecioFinalProducto(cod);
+
             tienda.venderProducto(cod, cant);
+
+            if (!nombreProd.empty() && cant > 0 && precioUnit > 0.0) {
+                Boleta boleta(cod + " - " + nombreProd, cant, precioUnit);
+                cout << '\n';
+                boleta.imprimir();
+                boleta.guardarTxt();
+            }
             esperarVolverMenu();
 
         } else if (op == 6) {

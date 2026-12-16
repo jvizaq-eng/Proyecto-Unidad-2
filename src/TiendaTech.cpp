@@ -209,3 +209,18 @@ void TiendaTech::generarReporte(const string& rutaReporte) const {
     rep.close();
     cout << "Reporte generado en: " << rutaReporte << '\n';
 }
+string TiendaTech::obtenerNombreProducto(const string& codigo) const {
+    int idx = buscarIndice(codigo);
+    if (idx == -1 || inventario[idx] == nullptr) {
+        return "";
+    }
+    return inventario[idx]->getNombre();
+}
+
+double TiendaTech::obtenerPrecioFinalProducto(const string& codigo) const {
+    int idx = buscarIndice(codigo);
+    if (idx == -1 || inventario[idx] == nullptr) {
+        return 0.0;
+    }
+    return inventario[idx]->calcularPrecioFinal();
+}

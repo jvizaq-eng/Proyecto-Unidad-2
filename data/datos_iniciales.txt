@@ -1,4 +1,4 @@
-LAPTOP|TEC-01|Laptop IdeaPad 3|Lenovo|2400.00|5|3|16|512
+LAPTOP|TEC-01|Laptop IdeaPad 3|Lenovo|2400.00|6|3|16|512
 ACCESORIO|TEC-03|Mouse MX Master 3S|Logitech|350.00|10|4|Bluetooth|1
 LAPTOP|TEC-04|MacBook Air M2|Apple|4500.00|2|2|8|256
 ACCESORIO|TEC-06|Teclado Mecanico K552|Redragon|180.00|3|4|USB|0

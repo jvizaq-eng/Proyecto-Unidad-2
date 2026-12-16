@@ -22,6 +22,9 @@ public:
     TiendaTech(const string& ruta = "../data/datos_iniciales.txt");
     ~TiendaTech();
 
+	string obtenerNombreProducto(const string& codigo) const;
+	double obtenerPrecioFinalProducto(const string& codigo) const;
+
     void cargarDesdeArchivo();
     void guardarEnArchivo() const;
 
