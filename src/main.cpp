@@ -5,7 +5,8 @@
 #include "ProductoTech.h"
 #include "AccesorioOPeriferico.h"
 #include "LaptopOEquipo.h"
-
+#include "SmartphoneOTablet.h"
+#include "TiendaTech.h"
 using namespace std;
 
 int buscar(Producto* lista, int total, string cod) {
@@ -56,6 +57,7 @@ int main() {
     int capTech = 3;
     int totalTech = 0;
     ProductoTech** catalogoTech = new ProductoTech*[capTech];
+    TiendaTech tienda("data/datos_iniciales.txt");
 
     int op;
     do {
@@ -66,9 +68,10 @@ int main() {
         cout << "3. Comprar stock" << endl;
         cout << "4. Vender producto" << endl;
         cout << "5. Alertas de stock critico" << endl;
-        cout << "6. Agregar producto Tech (Accesorio / Laptop)" << endl;
+        cout << "6. Agregar producto Tech (Accesorio / Laptop / Smartphone)" << endl;
         cout << "7. Listar productos Tech (detalle y precio final)" << endl;
         cout << "8. Sumar stock (+) o comparar (==) productos Tech" << endl;
+        cout << "9. Gestion TiendaTech (Archivos, Ordenar, Eliminar y Reporte .txt)" << endl;
         cout << "0. Salir" << endl;
         cout << "Opcion: ";
         cin >> op;
@@ -155,7 +158,7 @@ int main() {
             }
             int tipo;
             cout << "--- AGREGAR PRODUCTO TECH ---" << endl;
-            cout << "Tipo (1 = Accesorio/Periferico, 2 = Laptop/Equipo): ";
+            cout << "Tipo (1 = Accesorio/Periferico, 2 = Laptop/Equipo, 3 = Smartphone/Tablet): ";
             cin >> tipo;
 
             string cod, nom;
@@ -184,6 +187,9 @@ int main() {
                 catalogoTech[totalTech++] = new AccesorioOPeriferico(
                     cod, nom, mar, pre, stk, minStk, conexion, (inalambricoInt == 1)
                 );
+                tienda.agregarProducto(new AccesorioOPeriferico(
+                    cod, nom, mar, pre, stk, minStk, conexion, (inalambricoInt == 1)
+                ));
                 cout << "Accesorio/Periferico agregado." << endl;
             } else if (tipo == 2) {
                 string mar;
@@ -197,7 +203,27 @@ int main() {
                 catalogoTech[totalTech++] = new LaptopOEquipo(
                     cod, nom, mar, pre, stk, minStk, ram, disco
                 );
+                tienda.agregarProducto(new LaptopOEquipo(
+                    cod, nom, mar, pre, stk, minStk, ram, disco
+                ));
                 cout << "Laptop/Equipo agregado." << endl;
+            } else if (tipo == 3) {
+                string mar;
+                double pantalla;
+                int cargadorInt;
+                cout << "Marca: ";
+                cin >> mar;
+                cout << "Tamano de pantalla (pulgadas): ";
+                cin >> pantalla;
+                cout << "Incluye cargador (1 = Si, 0 = No): ";
+                cin >> cargadorInt;
+                catalogoTech[totalTech++] = new SmartphoneOTablet(
+                    cod, nom, mar, pre, stk, minStk, pantalla, (cargadorInt == 1)
+                );
+                tienda.agregarProducto(new SmartphoneOTablet(
+                    cod, nom, mar, pre, stk, minStk, pantalla, (cargadorInt == 1)
+                ));
+                cout << "Smartphone/Tablet agregado." << endl;
             } else {
                 cout << "Tipo no valido." << endl;
             }
@@ -256,8 +282,67 @@ int main() {
                 }
             }
             esperarVolverMenu();
+        } else if (op == 9) {
+            system("cls");
+            int subTienda;
+            cout << "--- GESTION TIENDATECH (PERSISTENCIA Y REPORTES) ---" << endl;
+            cout << "1. Listar inventario cargado desde archivo" << endl;
+            cout << "2. Buscar producto por codigo" << endl;
+            cout << "3. Comprar stock en TiendaTech" << endl;
+            cout << "4. Vender producto en TiendaTech" << endl;
+            cout << "5. Mostrar alertas de stock critico" << endl;
+            cout << "6. Ordenar inventario por precio (<)" << endl;
+            cout << "7. Eliminar producto por codigo" << endl;
+            cout << "8. Guardar en archivo (data/datos_iniciales.txt)" << endl;
+            cout << "9. Generar reporte (.txt)" << endl;
+            cout << "Elige: ";
+            cin >> subTienda;
+
+            if (subTienda == 1) {
+                tienda.listarProductos();
+            } else if (subTienda == 2) {
+                string cod;
+                cout << "Codigo: ";
+                cin >> cod;
+                tienda.buscarPorCodigo(cod);
+            } else if (subTienda == 3) {
+                string cod;
+                int cant;
+                cout << "Codigo: ";
+                cin >> cod;
+                cout << "Cantidad: ";
+                cin >> cant;
+                tienda.comprarStock(cod, cant);
+            } else if (subTienda == 4) {
+                string cod;
+                int cant;
+                cout << "Codigo: ";
+                cin >> cod;
+                cout << "Cantidad: ";
+                cin >> cant;
+                tienda.venderProducto(cod, cant);
+            } else if (subTienda == 5) {
+                tienda.mostrarAlertasCriticas();
+            } else if (subTienda == 6) {
+                tienda.ordenarPorPrecio();
+                tienda.listarProductos();
+            } else if (subTienda == 7) {
+                string cod;
+                cout << "Codigo a eliminar: ";
+                cin >> cod;
+                tienda.eliminarProducto(cod);
+            } else if (subTienda == 8) {
+                tienda.guardarEnArchivo();
+                cout << "Inventario guardado en archivo." << endl;
+            } else if (subTienda == 9) {
+                tienda.generarReporte("reportes/reporte_inventario.txt");
+            } else {
+                cout << "Opcion no valida." << endl;
+            }
+            esperarVolverMenu();
         } else if (op == 0) {
             system("cls");
+            tienda.guardarEnArchivo();
             cout << "Saliendo..." << endl;
         } else {
             system("cls");
