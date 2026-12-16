@@ -3,9 +3,9 @@
 Aplicación de consola desarrollada en C++ aplicando Programación Orientada a Objetos (clases abstractas, herencia, polimorfismo, composición, sobrecarga de operadores) y persistencia en archivos de texto para la gestión de inventario, ventas y alertas de stock crítico.
 
 ## Integrantes del Equipo
-* **Integrante 1:** Miriam Aydde Illacutipa Choque – Usuario GitHub: 
-* **Integrante 2:** Brus Emerson Layme Quispe – Usuario GitHub:
-* **Integrante 3:** Jennifer Elia Viza Quispe – Usuario GitHub: 
+* **Integrante 1:** Miriam Aydde Illacutipa Choque – Usuario GitHub: miriamillacutipa
+* **Integrante 2:** Brus Emerson Layme Quispe – Usuario GitHub: blaymeq-oss
+* **Integrante 3:** Jennifer Elia Viza Quispe – Usuario GitHub: jvizaq-eng
 
 ## Enlace al Informe Colaborativo
 * [Informe Final en Google Docs](https://docs.google.com/document/d/1-bq7_Ve5iwgWLuOji4Ox7Lia3thim2KVymYG5Bl2Cwk/edit?usp=sharing)
